@@ -215,6 +215,7 @@
     <div class="container">
         <div class="edit-controls" id="editControls">
             <button class="edit-btn" id="exportBtn">JSON İndir</button>
+            <button class="edit-btn" id="exportDefaultBtn">Varsayılan JSON İndir</button>
             <button class="edit-btn" id="importBtn">JSON Yükle</button>
             <button class="edit-btn" id="toggleEditBtn">Düzenle</button>
             <button class="edit-btn" id="addBtn" style="display:none">+</button>
@@ -251,52 +252,52 @@
 
     <script>
         var defaultData = [
-  {
-    "id": 1,
-    "title": "araçlarım",
-    "content": "YADI - yatay ve dikey video oluşturma aracı; ber340.github.io/yadi",
-    "links": [],
-    "children": []
-  },
-  {
-    "id": 1768052674823,
-    "title": "arşivler",
-    "content": "",
-    "links": [],
-    "children": [
-      {
-        "id": 1768053050965,
-        "title": "müzik arşivi",
-        "content": "(linkler güncellenmedi)",
-        "links": [
-          "lucida.to",
-          "http://tidal.squid.wtf",
-          "https://eu.doubledouble.top",
-          "https://dabmusic.xyz",
-          "https://amz.squid.wtf",
-          "https://qobuz.squid.wtf",
-          "https://khinsider.squid.wtf",
-          "https://music.binimum.org",
-          "https://tidal.qqdl.site",
-          "https://flacmania.biz/"
-        ],
-        "children": []
-      },
-      {
-        "id": 1768053470178,
-        "title": "kitap arşivi",
-        "content": "(linkler güncellenmedi)",
-        "links": [
-          "https://annas-archive.se/",
-          "https://z-lib.gd/",
-          "https://welib.org/",
-          "http://anarcopym4ckplfg3uljfj37y27ko3vrnrp43msyu5k5rp3h46wtf7yd.onion/"
-        ],
-        "children": []
-      }
-    ]
-  }
-];
+            {
+                "id": 1,
+                "title": "araçlarım",
+                "content": "YADI - yatay ve dikey video oluşturma aracı; ber340.github.io/yadi",
+                "links": [],
+                "children": []
+            },
+            {
+                "id": 1768052674823,
+                "title": "arşivler",
+                "content": "",
+                "links": [],
+                "children": [
+                    {
+                        "id": 1768053050965,
+                        "title": "müzik arşivi",
+                        "content": "(linkler güncellenmedi)",
+                        "links": [
+                            "lucida.to",
+                            "http://tidal.squid.wtf",
+                            "https://eu.doubledouble.top",
+                            "https://dabmusic.xyz",
+                            "https://amz.squid.wtf",
+                            "https://qobuz.squid.wtf",
+                            "https://khinsider.squid.wtf",
+                            "https://music.binimum.org",
+                            "https://tidal.qqdl.site",
+                            "https://flacmania.biz/"
+                        ],
+                        "children": []
+                    },
+                    {
+                        "id": 1768053470178,
+                        "title": "kitap arşivi",
+                        "content": "(linkler güncellenmedi)",
+                        "links": [
+                            "https://annas-archive.se/",
+                            "https://z-lib.gd/",
+                            "https://welib.org/",
+                            "http://anarcopym4ckplfg3uljfj37y27ko3vrnrp43msyu5k5rp3h46wtf7yd.onion/"
+                        ],
+                        "children": []
+                    }
+                ]
+            }
+        ];
 
         var items = defaultData.slice();
         var editMode = false;
@@ -325,6 +326,17 @@
             var a = document.createElement('a');
             a.href = url;
             a.download = 'ber340-data.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportDefaultJSON() {
+            var dataStr = JSON.stringify(defaultData, null, 2);
+            var blob = new Blob([dataStr], { type: 'application/json' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'ber340-default-data.json';
             a.click();
             URL.revokeObjectURL(url);
         }
@@ -369,6 +381,7 @@
             });
             
             document.getElementById('exportBtn').addEventListener('click', exportJSON);
+            document.getElementById('exportDefaultBtn').addEventListener('click', exportDefaultJSON);
             document.getElementById('importBtn').addEventListener('click', function() {
                 document.getElementById('fileInput').click();
             });
